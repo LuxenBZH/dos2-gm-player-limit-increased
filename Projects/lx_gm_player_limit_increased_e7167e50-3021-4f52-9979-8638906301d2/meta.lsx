@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<save>
+    <header version="2" />
+    <version major="3" minor="6" revision="4" build="1" />
+    <region id="MetaData">
+        <node id="root">
+            <attribute id="Module" value="e7167e50-3021-4f52-9979-8638906301d2" type="23" />
+            <attribute id="Name" value="lx_gm_player_limit_increased" type="23" />
+            <attribute id="Type" value="Add-on" type="23" />
+            <attribute id="UUID" value="742a5b0e-92ef-4324-aef8-292ccfa6140a" type="23" />
+        </node>
+    </region>
+</save>

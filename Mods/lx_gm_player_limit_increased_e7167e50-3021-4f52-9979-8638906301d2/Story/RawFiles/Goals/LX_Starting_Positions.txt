@@ -1,0 +1,73 @@
+Version 1
+SubGoalCombiner SGC_AND
+INITSECTION
+
+KBSECTION
+IF
+GameStarted(_, _)
+THEN
+DB_PlayerCharacterNumber(0);
+PROC_Count_Playable_Characters();
+
+IF
+GameStarted(_Map, _)
+AND
+IsCharacterCreationLevel(_Map, 0)
+AND
+DB_PlayerCharacterNumber(_Num)
+AND
+_Num > 4
+AND
+DB_IsPlayer(_Char)
+AND
+QueryOnlyOnce("LX_First_Char")
+THEN
+PROC_Teleport_Additional_Characters(_Char);
+
+
+
+PROC
+PROC_Count_Playable_Characters()
+AND
+DB_IsPlayer(_Char)
+AND
+DB_PlayerCharacterNumber(_Num)
+AND
+IntegerSum(_Num, 1, _Added)
+THEN
+NOT DB_PlayerCharacterNumber(_Num);
+DB_PlayerCharacterNumber(_Added);
+
+PROC
+PROC_Teleport_Additional_Characters((CHARACTERGUID)_Char)
+AND
+DB_IsPlayer(_OtherChar)
+THEN
+TeleportTo(_OtherChar, _Char, "LX_TP_Done", 1, 0, 0);
+
+
+IF
+UserConnected(_, _, _)
+AND
+DB_PlayerCharacterNumber(_Num)
+AND
+IntegerSum(_Num, 1, _Added)
+THEN
+NOT DB_PlayerCharacterNumber(_Num);
+DB_PlayerCharacterNumber(_Added);
+
+IF
+UserDisconnected(_, _, _)
+AND
+DB_PlayerCharacterNumber(_Num)
+AND
+IntegerSum(_Num, -1, _Added)
+THEN
+NOT DB_PlayerCharacterNumber(_Num);
+DB_PlayerCharacterNumber(_Added);
+
+
+
+EXITSECTION
+
+ENDEXITSECTION

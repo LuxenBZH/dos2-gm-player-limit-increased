@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<save>
+    <header version="2" time="1387205254" />
+    <version major="1" minor="3" revision="0" build="0" />
+    <region id="CharacterCreationManager">
+        <node id="root">
+            <children>
+                <node id="OriginDesc">
+                	<attribute id="OriginDisplayName" value="My Origin" handle="ls::TranslatedStringRepository::s_HandleUnknown" type="28" />
+                    <attribute id="OriginName" value="MyOrigin" type="22" />
+                	<attribute id="OriginDescription" value="Generic description." handle="ls::TranslatedStringRepository::s_HandleUnknown" type="28" />
+                	<attribute id="OriginLongDescription" value="Very long descritpion goes here." handle="ls::TranslatedStringRepository::s_HandleUnknown" type="28" />
+                    <attribute id="CharacterUUID" value="7b6c1f26-fe4e-40bd-a5d0-e6ff58cef4fe" type="22" />
+                    <attribute id="UserCanAlterTags" value="0" type="19" />
+                    <attribute id="SkillSet" value="Avatar_Generic" type="22" />
+
+                	<children>
+                		<node id="SupportedGenders">
+                			<children>
+                				<node id="Gender">
+                                    <attribute id="Gender" value="Female" type="23" />
+                                </node>
+                                <node id="Gender">
+                                    <attribute id="Gender" value="Male" type="23" />
+                                </node>
+                			</children>
+                		</node>
+
+                		<node id="SupportedRaces">
+                			<children>
+                                <node id="SupportedRaces">
+                                    <attribute id="Object" value="Lizard" type="22" />
+                                </node>							
+                			</children>
+                		</node>
+                	</children>
+                </node>
+            </children>
+        </node>
+    </region>
+</save>
